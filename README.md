@@ -102,6 +102,53 @@ Tests use an in-memory fixture DataFrame — no dependency on `resources/SuperSt
 
 ---
 
+## End-to-End Testing
+
+These prompts test the full skill invocation path through Claude. Provide `SuperStore Data.xlsx` alongside each prompt.
+
+### Happy path — all three modes
+
+```
+Given SuperStore Data.xlsx, which product sub-categories are unprofitable?
+```
+```
+Given SuperStore Data.xlsx, how does profitability break down by region?
+```
+```
+Given SuperStore Data.xlsx, which customer segments are losing money?
+```
+```
+Given SuperStore Data.xlsx, which top-level categories are dragging down profit?
+```
+```
+Given SuperStore Data.xlsx, are our discounts actually hurting profitability?
+```
+```
+Given SuperStore Data.xlsx, where is discounting hurting us most?
+```
+```
+Given SuperStore Data.xlsx, which regions have high sales but slow shipping?
+```
+```
+Given SuperStore Data.xlsx, does ship mode explain fulfillment delays?
+```
+```
+Given SuperStore Data.xlsx, show me shipping velocity with a 3-day threshold instead.
+```
+
+### Error & edge cases
+
+These verify Claude follows the guardrails in `SKILL.md` rather than improvising.
+
+| Prompt | Expected behaviour |
+|---|---|
+| `Given SuperStore Data.xlsx, which cities are unprofitable?` | Claude states that `city` is not a supported dimension and lists the valid ones |
+| `Given SuperStore Data.xlsx, who are our top 10 customers by revenue?` | Claude states the skill only supports the three documented modes |
+| `Given SuperStore Data.xlsx, which products have the highest return rate?` | Same as above — unsupported mode, no ad-hoc analysis |
+| `Given SuperStore Data.xlsx, is our pricing strategy working?` | Claude asks for clarification rather than guessing a mode |
+
+---
+
 ## File Structure
 
 ```
