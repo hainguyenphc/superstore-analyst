@@ -64,6 +64,44 @@ python analyze.py velocity --data "resources/SuperStore Data.xlsx" --threshold 3
 
 ---
 
+## Testing
+
+Install pytest if not already present:
+
+```bash
+pip install pytest
+```
+
+Run the full suite:
+
+```bash
+python -m pytest
+```
+
+Run with verbose output to see each test name:
+
+```bash
+python -m pytest -v
+```
+
+Run a single test file:
+
+```bash
+python -m pytest tests/test_loader.py
+python -m pytest tests/test_analyze.py
+```
+
+The suite has 27 tests across two files:
+
+| File | What it covers |
+|---|---|
+| `tests/test_loader.py` | Column normalization, date parsing, missing-column errors, file-not-found |
+| `tests/test_analyze.py` | All three analysis functions against a 20-row fixture with known expected values |
+
+Tests use an in-memory fixture DataFrame — no dependency on `resources/SuperStore Data.xlsx`.
+
+---
+
 ## File Structure
 
 ```
